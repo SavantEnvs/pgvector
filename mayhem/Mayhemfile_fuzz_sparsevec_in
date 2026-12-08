@@ -1,0 +1,9 @@
+project: savantenvs/pgvector
+target: fuzz_sparsevec_in
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_sparsevec_in/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_sparsevec_in @@
+    afl: true
+    timeout: 5

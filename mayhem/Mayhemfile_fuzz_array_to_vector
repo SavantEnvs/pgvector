@@ -1,0 +1,9 @@
+project: savantenvs/pgvector
+target: fuzz_array_to_vector
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_array_to_vector/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_array_to_vector @@
+    afl: true
+    timeout: 5
